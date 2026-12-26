@@ -232,9 +232,9 @@ SELF_UPDATE_HELPER := build/self-update/self-updater.elf
 
 self-update-helper:
 	@printf '%s\n' '==> [self-update] Building the helper for the payload loader'
-	@bash tools/setup-native-dependencies.sh >/dev/null
-	@$(MAKE) --no-print-directory -s -C examples/self-update-helper \
-		PS5_PAYLOAD_SDK="$(CURDIR)/.deps/native/ps5-payload-sdk" \
+	@sdk=$$(python3 tools/build-lapy-helper.py --sdk) && \
+	$(MAKE) --no-print-directory -s -C examples/self-update-helper \
+		PS5_PAYLOAD_SDK="$$sdk" \
 		OUTPUT="$(CURDIR)/$(SELF_UPDATE_HELPER)"
 	@python3 tools/validate-loader-elf.py "$(SELF_UPDATE_HELPER)"
 
