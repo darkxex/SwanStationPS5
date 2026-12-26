@@ -4,8 +4,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 set -euo pipefail
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-sdk="${PS5_PAYLOAD_SDK:-$root/.deps/native/ps5-payload-sdk}"
-[[ -x $sdk/bin/prospero-clang ]] || bash "$root/tools/setup-native-dependencies.sh" >/dev/null
+# A payload quits before main() on a firmware its SDK does not know, so this one is built with the
+# Lapy helper's SDK (up to 14.42), not with the app's older one.
+sdk=$(python3 "$root/tools/build-lapy-helper.py" --sdk)
 out="$root/dist"
 mkdir -p "$out"
 "$sdk/bin/prospero-clang" -std=gnu11 -O2 -Wall -Wextra -DSwanStationPS5_PAYLOAD=1 \
